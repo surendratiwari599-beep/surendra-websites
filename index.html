@@ -4,155 +4,219 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Surendra Digital Solutions | Digital Marketing</title>
-<meta name="description" content="SEO, social media marketing, local SEO and digital marketing services for businesses.">
+<meta name="description" content="Affordable SEO, Social Media Marketing, Local SEO and Digital Marketing services for small businesses.">
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;scroll-behavior:smooth}
 body{margin:0;font-family:Arial,sans-serif;color:#10213a;background:#f5f8ff}
-nav{padding:20px 7%;background:white;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.logo{font-weight:bold;font-size:22px}
+nav{background:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px #ddd}
+.logo{font-size:20px;font-weight:bold}
 .logo span{color:#2563eb}
-nav a{margin-left:20px;text-decoration:none;color:#10213a}
-.hero{padding:90px 7%;background:linear-gradient(120deg,#2563eb,#06b6d4);color:white;text-align:center}
-.hero h1{font-size:42px}
-.hero p{font-size:18px}
-.btn{display:inline-block;background:white;color:#2563eb;padding:14px 25px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:15px}
+nav a{margin-left:18px;text-decoration:none;color:#10213a;font-weight:bold}
+.hero{padding:80px 7%;background:linear-gradient(120deg,#0d1b3a,#2563eb,#06b6d4);color:white}
+.hero h1{font-size:42px;max-width:750px}
+.hero p{font-size:18px;line-height:1.7;max-width:700px}
+.btn{display:inline-block;background:white;color:#2563eb;padding:14px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
 section{padding:60px 7%}
 h2{text-align:center;font-size:32px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:white;padding:25px;border-radius:16px;box-shadow:0 4px 15px #0001}
-.contact{max-width:700px;margin:auto;background:white;padding:30px;border-radius:16px}
-input,textarea,select{width:100%;padding:14px;margin:10px 0;border:1px solid #ddd;border-radius:8px;font-size:16px}
-button{background:#2563eb;color:white;border:0;padding:15px 25px;border-radius:8px;cursor:pointer;font-size:16px}
-footer{background:#07172e;color:white;text-align:center;padding:30px}
+.intro{text-align:center;max-width:750px;margin:auto;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-top:35px}
+.card{background:white;padding:25px;border-radius:12px;box-shadow:0 5px 20px #0001}
+.card h3{color:#2563eb}
+.card p{line-height:1.7}
+.about{background:white}
+form{max-width:650px;margin:30px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 5px 20px #0001}
+input,textarea,select{width:100%;padding:14px;margin:10px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#2563eb;color:white;border:none;padding:14px 22px;border-radius:8px;font-size:16px;cursor:pointer;width:100%}
+button:hover{background:#1d4ed8}
+#status{margin-top:15px;text-align:center;font-weight:bold}
+footer{background:#0d1b3a;color:white;text-align:center;padding:30px}
+footer a{color:white}
+@media(max-width:600px){
+nav{flex-direction:column;gap:15px}
+nav a{margin:5px}
+.hero h1{font-size:32px}
+}
 </style>
 </head>
+
 <body>
 
 <nav>
 <div class="logo">SURENDRA <span>DIGITAL SOLUTIONS</span></div>
 <div>
+<a href="#home">Home</a>
 <a href="#services">Services</a>
 <a href="#about">About</a>
 <a href="#contact">Contact</a>
 </div>
 </nav>
 
-<section class="hero">
-<h1>Grow Your Business Online</h1>
-<p>Your Digital Growth Partner | SEO | Social Media | Digital Marketing</p>
+<section class="hero" id="home">
+<h1>Grow Your Business With Digital Marketing</h1>
+<p>
+Your digital growth partner. We help small businesses improve online visibility,
+generate leads and reach more customers through digital marketing.
+</p>
 <a href="#contact" class="btn">Get Free Consultation</a>
 </section>
 
 <section id="services">
 <h2>Our Digital Marketing Services</h2>
-<div class="cards">
-<div class="card"><h3>🔍 SEO</h3><p>Keyword research, on-page SEO, technical SEO and website optimization.</p></div>
-<div class="card"><h3>📱 Social Media Marketing</h3><p>Facebook, Instagram content, post planning and social media management.</p></div>
-<div class="card"><h3>📍 Local SEO</h3><p>Google Business Profile optimization and local business visibility.</p></div>
-<div class="card"><h3>🛒 Ecommerce SEO</h3><p>Product SEO, product descriptions, tags and image optimization.</p></div>
-<div class="card"><h3>🎨 Graphic Design</h3><p>Promotional graphics, social media banners and creatives.</p></div>
-<div class="card"><h3>📈 Lead Generation</h3><p>Marketing strategies to attract potential customers.</p></div>
+<p class="intro">Choose the digital marketing services your business needs to grow online.</p>
+
+<div class="grid">
+
+<div class="card">
+<h3>🔎 SEO & Website Optimization</h3>
+<p>Keyword research, On-page SEO, technical SEO, website audits and content optimization.</p>
+</div>
+
+<div class="card">
+<h3>📱 Social Media Marketing</h3>
+<p>Facebook and Instagram content planning, post ideas, account management and promotions.</p>
+</div>
+
+<div class="card">
+<h3>📍 Local SEO</h3>
+<p>Google Business Profile optimization, local visibility improvement and local marketing.</p>
+</div>
+
+<div class="card">
+<h3>🛒 Ecommerce SEO</h3>
+<p>Product titles, product descriptions, image alt text and ecommerce optimization.</p>
+</div>
+
+<div class="card">
+<h3>🎨 Social Media Creatives</h3>
+<p>Promotional graphics, content layouts, campaign creatives and social media content.</p>
+</div>
+
+<div class="card">
+<h3>📈 Marketing & Lead Strategy</h3>
+<p>Marketing planning, audience research and practical strategies to attract potential customers.</p>
+</div>
+
+<div class="card">
+<h3>💻 Website Development</h3>
+<p>Business websites, landing pages and responsive website solutions.</p>
+</div>
+
+<div class="card">
+<h3>📢 Digital Advertising</h3>
+<p>Campaign planning and advertising strategy for Google and social media platforms.</p>
+</div>
+
 </div>
 </section>
 
-<section id="about">
-<h2>About Us</h2>
-<div class="card">
-<p>Surendra Digital Solutions helps businesses grow online through digital marketing, SEO, social media management, ecommerce optimization and local marketing strategies.</p>
-</div>
+<section class="about" id="about">
+<h2>About Surendra Digital Solutions</h2>
+<p class="intro">
+We help businesses build a stronger online presence through SEO, social media,
+website development, local marketing and digital growth strategies.
+Our goal is to help businesses reach the right audience and generate more opportunities.
+</p>
 </section>
 
 <section id="contact">
-<h2>Contact Us</h2>
-<p style="text-align:center">Tell us about your business. We will contact you.</p>
+<h2>Get a Free Consultation</h2>
+<p class="intro">Tell us about your business. We will contact you to discuss your digital marketing needs.</p>
 
-<div class="contact">
 <form id="leadForm">
+
 <input type="text" id="name" placeholder="Your Name" required>
-<input type="email" id="email" placeholder="Your Email" required>
+
+<input type="text" id="business" placeholder="Business / Company Name">
+
+<input type="email" id="email" placeholder="Email Address" required>
+
 <input type="tel" id="phone" placeholder="Phone Number">
-<input type="text" id="business" placeholder="Business Name">
+
 <select id="service" required>
 <option value="">Select Service</option>
 <option>SEO</option>
 <option>Social Media Marketing</option>
-<option>Local SEO</option>
-<option>Google Ads</option>
+<option>Local SEO / Google Business Profile</option>
 <option>Ecommerce SEO</option>
 <option>Website Development</option>
-<option>Lead Generation</option>
+<option>Digital Advertising</option>
 <option>Other</option>
 </select>
-<textarea id="message" placeholder="Tell us about your requirements" rows="5"></textarea>
-<button type="submit" id="submitBtn">Submit Enquiry</button>
-<p id="status"></p>
-</form>
-</div>
-</section>
 
-<section>
-<div class="hero" style="border-radius:25px">
-<h2 style="color:white">Let's Grow Your Business!</h2>
-<p>Email: surendratwari599@gmail.com</p>
-<p>WhatsApp: 9454592793 / 9129869775</p>
-</div>
+<textarea id="message" rows="5" placeholder="Tell us about your requirements"></textarea>
+
+<button type="submit" id="submitBtn">Submit Enquiry</button>
+
+<div id="status"></div>
+
+</form>
 </section>
 
 <footer>
-<p><b>Surendra Digital Solutions</b></p>
-<p>Digital Marketing | SEO | Social Media | Ecommerce</p>
+<p><strong>Surendra Digital Solutions</strong></p>
+<p>Digital Marketing | SEO | Social Media | Website Solutions</p>
 <p>© 2026 Surendra Digital Solutions</p>
 </footer>
 
+<script src="supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+const statusBox = document.getElementById("status");
+const form = document.getElementById("leadForm");
+const submitBtn = document.getElementById("submitBtn");
 
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+form.addEventListener("submit", async function(e){
+    e.preventDefault();
 
-document.getElementById("leadForm").addEventListener("submit", async function(e){
-  e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+    statusBox.textContent = "";
 
-  const btn = document.getElementById("submitBtn");
-  const status = document.getElementById("status");
+    try {
 
-  btn.disabled = true;
-  btn.textContent = "Submitting...";
-  status.textContent = "";
+        if(!window.SDS_SUPABASE_URL || !window.SDS_SUPABASE_ANON_KEY ||
+           window.SDS_SUPABASE_URL.includes("YOUR_") ||
+           window.SDS_SUPABASE_ANON_KEY.includes("YOUR_")){
+            throw new Error("Supabase configuration is missing.");
+        }
 
-  const lead = {
-    name: document.getElementById("name").value.trim(),
-    email: document.getElementById("email").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
-    business_name: document.getElementById("business").value.trim(),
-    service: document.getElementById("service").value,
-    message: document.getElementById("message").value.trim(),
-    source: "Website Contact Form"
-  };
+        const supabaseClient = window.supabase.createClient(
+            window.SDS_SUPABASE_URL,
+            window.SDS_SUPABASE_ANON_KEY
+        );
 
-  try {
-    const { error } = await supabaseClient
-      .from("leads")
-      .insert([lead]);
+        const lead = {
+            name: document.getElementById("name").value.trim(),
+            business_name: document.getElementById("business").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            service: document.getElementById("service").value,
+            message: document.getElementById("message").value.trim(),
+            source: "Website Contact Form"
+        };
 
-    if(error) throw error;
+        const {error} = await supabaseClient
+            .from("leads")
+            .insert([lead]);
 
-    status.textContent = "Thank you! Your enquiry has been submitted.";
-    status.style.color = "green";
-    document.getElementById("leadForm").reset();
+        if(error) throw error;
 
-  } catch(error) {
-    status.textContent = "Submission failed. Please try again.";
-    status.style.color = "red";
-    console.error(error);
-  }
+        statusBox.textContent = "Thank you! Your enquiry has been submitted successfully.";
+        statusBox.style.color = "green";
+        form.reset();
 
-  btn.disabled = false;
-  btn.textContent = "Submit Enquiry";
+    } catch(error) {
+
+        console.error(error);
+        statusBox.textContent = "Unable to submit. Please try again later.";
+        statusBox.style.color = "red";
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Enquiry";
+    }
 });
 </script>
 
