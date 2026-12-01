@@ -45,7 +45,7 @@ const form=document.getElementById('leadForm'),statusBox=document.getElementById
 form.addEventListener('submit',async e=>{e.preventDefault();submitBtn.disabled=true;submitBtn.textContent='Sending...';statusBox.textContent='';
 try{if(!window.SDS_SUPABASE_URL||!window.SDS_SUPABASE_ANON_KEY||window.SDS_SUPABASE_URL.includes('YOUR_')||window.SDS_SUPABASE_ANON_KEY.includes('YOUR_'))throw new Error('Configuration missing');
 const client=window.supabase.createClient(window.SDS_SUPABASE_URL,window.SDS_SUPABASE_ANON_KEY);
-const lead={name:document.getElementById('name').value.trim(),business_name:document.getElementById('business').value.trim(),email:document.getElementById('email').value.trim(),phone:document.getElementById('phone').value.trim(),service:document.getElementById('service').value,message:document.getElementById('message').value.trim(),source:'Website Contact Form'};
+const lead={name:document.getElementById('name').value.trim(),business_name:document.getElementById('business').value.trim(),email:document.getElementById('email').value.trim(),phone:document.getElementById('phone').value.trim(),service_text:document.getElementById('service').value,message:document.getElementById('message').value.trim(),source:'Website Contact Form'};
 const {error}=await client.from('leads').insert([lead]);if(error)throw error;statusBox.textContent='Thanks! Your enquiry has been received.';statusBox.style.color='green';form.reset();
 }catch(err){console.error(err);statusBox.textContent='Submission failed. Please try again or contact us directly.';statusBox.style.color='crimson'}finally{submitBtn.disabled=false;submitBtn.textContent='Send Enquiry'}});
 </script></body></html>
