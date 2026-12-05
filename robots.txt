@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /surendra-websites/deals/
+Sitemap: https://surendratiwari599-beep.github.io/surendra-websites/sitemap.xml
