@@ -16,7 +16,21 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let products=[],active="All";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function renderCats(){const cats=["All",...new Set(products.map(p=>p.category).filter(Boolean))];document.getElementById("cats").innerHTML=cats.map(c=>'<button class="chip '+(c===active?'active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join("");document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()})}
-function render(){renderCats();const q=document.getElementById("q").value.toLowerCase();const list=products.filter(p=>(active==="All"||p.category===active)&&[p.name,p.category,p.platform].join(" ").toLowerCase().includes(q));document.getElementById("products").innerHTML=list.length?list.map(p=>'<article class="card"><div class="photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':"🛍️")+'</div><div class="info"><div class="platform">'+esc(p.platform||"Shopping partner")+'</div><h3>'+esc(p.name)+'</h3><div>'+(String(p.price||"").toLowerCase().includes("check live price")?'<span class="price pending">Price update pending</span>':'<span class="price">'+esc(p.price)+'</span>')+'+(p.old_price?'<span class="old">'+esc(p.old_price)+'</span>':"")+(p.discount_label?'<span class="badge">'+esc(p.discount_label)+'</span>':"")+'</div><a class="buy" href="'+esc(p.affiliate_url)+'" target="_blank" rel="nofollow sponsored noopener" data-id="'+esc(p.id)+'">View Deal ↗</a></div></article>').join(""):'<div class="empty">Abhi products available nahi hain. Products jald add honge.</div>';document.querySelectorAll(".buy").forEach(a=>a.addEventListener("click",()=>{db.from("product_clicks").insert({product_id:a.dataset.id}).then(()=>{}).catch(()=>{})}))}
+function render(){
+  renderCats();
+  const q=document.getElementById("q").value.toLowerCase();
+  const list=products.filter(p=>(active==="All"||p.category===active)&&[p.name,p.category,p.platform].join(" ").toLowerCase().includes(q));
+  document.getElementById("products").innerHTML=list.length?list.map(p=>{
+    const price=String(p.price||"").toLowerCase().includes("check live price")
+      ? '<span class="price pending">Price update pending</span>'
+      : '<span class="price">'+esc(p.price)+'</span>';
+    const oldPrice=p.old_price?'<span class="old">'+esc(p.old_price)+'</span>':"";
+    const badge=p.discount_label?'<span class="badge">'+esc(p.discount_label)+'</span>':"";
+    const photo=p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':"🛍️";
+    return '<article class="card"><div class="photo">'+photo+'</div><div class="info"><div class="platform">'+esc(p.platform||"Shopping partner")+'</div><h3>'+esc(p.name)+'</h3><div>'+price+oldPrice+badge+'</div><a class="buy" href="'+esc(p.affiliate_url||"#")+'" target="_blank" rel="nofollow sponsored noopener" data-id="'+esc(p.id)+'">View Deal ↗</a></div></article>';
+  }).join(""):'<div class="empty">Abhi products available nahi hain. Products jald add honge.</div>';
+  document.querySelectorAll(".buy").forEach(a=>a.addEventListener("click",()=>{db.from("product_clicks").insert({product_id:a.dataset.id}).then(()=>{}).catch(()=>{})}));
+}
 async function load(){const {data,error}=await db.from("products").select("id,name,category,platform,price,old_price,discount_label,image_url,affiliate_url").eq("is_active",true).order("created_at",{ascending:false});if(error){document.getElementById("status").textContent="Database setup pending";document.getElementById("products").innerHTML='<div class="empty">Website database setup abhi complete nahi hua hai. Admin SQL setup ke baad products yahan dikhenge.</div>';console.error(error);return}products=data||[];document.getElementById("status").textContent=products.length+" products";render()}
 document.getElementById("q").addEventListener("input",render);document.getElementById("searchBtn").onclick=render;document.getElementById("year").textContent=new Date().getFullYear();load();
 </script></body></html>
