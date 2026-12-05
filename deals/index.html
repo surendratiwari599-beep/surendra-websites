@@ -36,4 +36,17 @@ function render(){
 }
 async function load(){const {data,error}=await db.from("products").select("id,name,category,platform,price,image_url,affiliate_url,description,created_at").eq("is_active",true).order("created_at",{ascending:false});if(error){document.getElementById("status").textContent="Database connection issue";document.getElementById("products").innerHTML='<div class="empty">Products abhi load nahi ho pa rahe. Thodi der baad refresh karein.</div>';console.error(error);return}const rows=data||[],unique=new Map();for(const p of rows){const key=(p.name||"").trim().toLowerCase(),prev=unique.get(key);if(!prev||validAffiliate(p)||(!validAffiliate(prev)&&p.platform==="Amazon"&&prev.platform!=="Amazon"))unique.set(key,p)}products=[...unique.values()];render()}
 document.getElementById("q").addEventListener("input",render);document.getElementById("searchBtn").onclick=render;document.getElementById("year").textContent=new Date().getFullYear();load();
+// GA4 affiliate outbound-click measurement. No personal data is sent.
+document.addEventListener("click",e=>{
+ const link=e.target.closest('a[rel~="sponsored"]');
+ if(!link||typeof window.gtag!=="function")return;
+ const card=link.closest(".card");
+ const productName=card?.querySelector("h3")?.textContent?.trim()||document.querySelector("h1")?.textContent?.trim()||"SK Deals";
+ window.gtag("event","affiliate_click",{
+  link_url:link.href,
+  link_text:link.textContent.trim(),
+  product_name:productName,
+  outbound:true
+ });
+});
 </script></body></html>
