@@ -21,6 +21,7 @@ function render(){
   renderCats();
   const q=document.getElementById("q").value.toLowerCase();
   const list=products.filter(p=>(active==="All"||p.category===active)&&[p.name,p.category,p.platform].join(" ").toLowerCase().includes(q));
+  document.getElementById("status").textContent=(q||active!=="All")?`${list.length} of ${products.length} products`:`${products.length} products`;
   document.getElementById("products").innerHTML=list.length?list.map(p=>{
     const price=String(p.price||"").toLowerCase().includes("check live price")
       ? '<span class="price pending">Price update pending</span>'
