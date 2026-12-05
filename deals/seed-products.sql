@@ -96,3 +96,24 @@ values
 ('Nail Polish Set','Beauty & Personal Care','Flipkart','Check live price',NULL,NULL,NULL,'https://www.flipkart.com/search?q=Nail%20Polish%20Set','Search Nail Polish Set on Flipkart and verify current price, seller and availability before buying.',true),
 ('Beard Trimmer','Beauty & Personal Care','Meesho','Check live price',NULL,NULL,NULL,'https://www.meesho.com/search?q=Beard%20Trimmer','Search Beard Trimmer on Meesho and verify current price, seller and availability before buying.',true),
 ('Electric Toothbrush','Beauty & Personal Care','Amazon','Check live price',NULL,NULL,NULL,'https://www.amazon.in/s?k=Electric%20Toothbrush','Search Electric Toothbrush on Amazon and verify current price, seller and availability before buying.',true);
+
+
+-- Add the first verified Amazon Associates product supplied by the site owner.
+-- Price intentionally remains pending until checked on Amazon at the time of publishing.
+insert into public.products
+(name, category, platform, price, old_price, discount_label, image_url, affiliate_url, description, is_active)
+select
+  'Redmi 15C 5G Prime Edition (Moonlight Blue, 6GB + 128GB)',
+  'Electronics',
+  'Amazon',
+  'Check live price',
+  NULL,
+  NULL,
+  NULL,
+  'https://www.amazon.in/dp/B0G2B251KD?tag=skdeals073-21',
+  '6.9-inch 120Hz display, MediaTek Dimensity 6300, 6000mAh battery, 33W charging, 50MP AI dual camera. Verify current price, seller, availability and variant on Amazon.',
+  true
+where not exists (
+  select 1 from public.products
+  where affiliate_url = 'https://www.amazon.in/dp/B0G2B251KD?tag=skdeals073-21'
+);
