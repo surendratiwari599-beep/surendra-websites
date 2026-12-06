@@ -42,7 +42,9 @@ document.addEventListener("click",e=>{
  if(!link||typeof window.gtag!=="function")return;
  const card=link.closest(".card");
  const productName=card?.querySelector("h3")?.textContent?.trim()||document.querySelector("h1")?.textContent?.trim()||"SK Deals";
- window.gtag("event","affiliate_click",{\n  send_to:"G-6LT7HCRR8W",\n  transport_type:"beacon",
+ window.gtag("event","affiliate_click",{
+  send_to:"G-6LT7HCRR8W",
+  transport_type:"beacon",
   link_url:link.href,
   link_text:link.textContent.trim(),
   product_name:productName,
