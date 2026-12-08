@@ -49,7 +49,7 @@ async function load(){
   if(reason)console.warn("SK Deals using saved catalogue:",reason);
  };
  if(!db){showFallback("Supabase client unavailable");return}
- const request=db.from("products").select("id,name,category,platform,price,old_price,discount_label,image_url,affiliate_url,description,created_at").eq("is_active",true).order("created_at",{ascending:false}).then(result=>({result})).catch(error=>({error}));
+ const request=db.from("products").select("id,name,category,platform,price,image_url,affiliate_url,description,created_at").eq("is_active",true).order("created_at",{ascending:false}).then(result=>({result})).catch(error=>({error}));
  const outcome=await Promise.race([request,new Promise(resolve=>setTimeout(()=>resolve({timeout:true}),9000))]);
  if(outcome.timeout){showFallback("Database request timed out");return}
  if(outcome.error){showFallback(outcome.error.message);return}
