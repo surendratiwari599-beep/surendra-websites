@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+<title id="title">Achyuta Web Solution</title><desc id="desc">Red, blue and teal circular emblem with Achyuta Web Solution and Delivering Excellence.</desc>
+<rect width="800" height="800" fill="#fff"/>
+<path d="M145 215C255 35 550 10 720 205" fill="none" stroke="#159b9a" stroke-width="25" stroke-linecap="round"/>
+<path d="M130 675C-5 480 55 220 330 95" fill="none" stroke="#2563eb" stroke-width="26" stroke-linecap="round"/>
+<path d="M110 390C105 625 350 775 665 610" fill="none" stroke="#c92335" stroke-width="26" stroke-linecap="round"/>
+<path d="M280 470 405 205 505 355H650" fill="none" stroke="#c92335" stroke-width="55" stroke-linejoin="miter"/>
+<path d="M430 205H650M480 470H650" fill="none" stroke="#0750a3" stroke-width="50"/>
+<text x="400" y="550" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="56" fill="#082b5b" textLength="610" lengthAdjust="spacingAndGlyphs">ACHYUTA WEB SOLUTION</text>
+<text x="400" y="610" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-size="35" fill="#c92335" textLength="470" lengthAdjust="spacingAndGlyphs">DELIVERING EXCELLENCE</text>
+</svg>
